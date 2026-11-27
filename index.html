@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="guofeng">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ Tâm Lý Học Đại Cương — Ôn Thi Đề Mở 9+ (Tập 1–7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <!-- PDF.js CDN để đọc trực tiếp file PDF bài tập mới tải lên ngay trên trình duyệt -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+  <!-- Layer vân mây chìm riêng cho từng theme -->
+  <div class="cloud-watermark-layer" aria-hidden="true"></div>
+  <!-- Layer sao blink blink lấp lánh nền -->
+  <div class="ambient-sparkles" id="ambientSparkles" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div>
+          <span class="brand-badge">✦ ÔN THI ĐỀ MỞ 9+ • TRỌN BỘ 7 TẬP + CẬP NHẬT GITHUB</span>
+          <h1 class="hero-title">Tâm Lý Học Đại Cương</h1>
+          <p class="hero-subtitle">
+            Tổng hợp đầy đủ 35 câu tự luận chuyên sâu, case study thực chiến, từ điển 20 câu ca dao – tục ngữ, ma trận tử huyệt thuật ngữ &amp; ngăn tải thêm tệp đồng bộ GitHub.
+          </p>
+        </div>
+
+        <div class="controls-cluster">
+          <div class="theme-pills" role="group" aria-label="Chọn bảng màu giao diện">
+            <button class="theme-btn" data-set-theme="sunset" title="Hoàng Hôn Mật Ong (Honeydew • Coral • Sky Blue)">
+              <span class="swatch" style="background: linear-gradient(135deg, #FA855A, #62C4DA);"></span>
+              <span class="t-name">Hoàng Hôn</span>
+            </button>
+            <button class="theme-btn" data-set-theme="poolside" title="Hồ Bơi Kẹo Ngọt (Pool • Cotton Candy • Barbie Pink)">
+              <span class="swatch" style="background: linear-gradient(135deg, #51ACC5, #FD50A4);"></span>
+              <span class="t-name">Hồ Bơi</span>
+            </button>
+            <button class="theme-btn active" data-set-theme="guofeng" title="Vân Mây Cổ Phong (Hồng Sen • Xanh Ngọc)">
+              <span class="swatch" style="background: linear-gradient(135deg, #E7A6AC, #A2C3B1);"></span>
+              <span class="t-name">Cổ Phong</span>
+            </button>
+          </div>
+          <button class="sparkle-toggle" id="sparkleToggleBtn" title="Bật/tắt hiệu ứng sao nền">
+            ✨ Blink: Bật
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <span class="stat-label">Tổng số tập đề</span>
+          <span class="stat-value" id="statSets">7 Tập</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng câu tự luận</span>
+          <span class="stat-value" id="statQuestions">35 Câu</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tiến độ đã nắm vững</span>
+          <span class="stat-value" id="statMastered">0 / 35 (0%)</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="masteryBar"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Thẻ nhớ &amp; Tử huyệt</span>
+          <span class="stat-value" id="statCards">39 Thẻ</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN TABS -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="study">📚 Kho Đề &amp; Tự Luận</button>
+      <button class="nav-tab" data-tab="flashcards">✨ Lật Thẻ Siêu Nhớ</button>
+      <button class="nav-tab" data-tab="matrices">⚡ Tử Huyệt &amp; Ca Dao</button>
+      <button class="nav-tab" data-tab="upload">☁️ Thêm Tệp &amp; GitHub</button>
+    </nav>
+
+    <!-- TAB 1: STUDY & PRACTICE -->
+    <section class="tab-panel active" id="panel-study">
+      <div class="toolbar-card">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="studySearch" placeholder="Tìm nhanh câu hỏi, ca dao (vd: gần mực, burnout, ảo giác, trẻ sơ sinh, gương)..." />
+          </div>
+          <button class="action-btn secondary" id="toggleAllAnsBtn">👁️ Hiện tất cả đáp án</button>
+          <button class="action-btn teal" id="randomQuestionBtn">🎲 Bốc ngẫu nhiên 1 câu</button>
+        </div>
+
+        <div class="toolbar-row">
+          <strong style="font-size:0.82rem; color:var(--text-muted);">Chọn Tập:</strong>
+          <div class="chip-group" id="setFilterGroup"></div>
+        </div>
+
+        <div class="toolbar-row">
+          <strong style="font-size:0.82rem; color:var(--text-muted);">Chủ đề:</strong>
+          <div class="chip-group" id="topicFilterGroup">
+            <button class="chip topic-chip active" data-topic="all">Tất cả chủ đề</button>
+            <button class="chip topic-chip" data-topic="ban-chat">1. Bản chất tâm lý</button>
+            <button class="chip topic-chip" data-topic="cam-giac-tri-giac">2. Cảm giác &amp; Tri giác</button>
+            <button class="chip topic-chip" data-topic="tinh-cam">3. Quy luật tình cảm</button>
+            <button class="chip topic-chip" data-topic="y-chi">4. Ý chí</button>
+            <button class="chip topic-chip" data-topic="nhan-cach">5. Nhân cách</button>
+            <button class="chip topic-chip" data-topic="custom">Bài tự tải lên</button>
+          </div>
+        </div>
+
+        <!-- Đồng hồ bấm giờ luyện thi -->
+        <div class="timer-bar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span>⏱️ <strong>Đồng hồ phòng thi:</strong></span>
+            <span class="timer-display" id="timerDisplay">90:00</span>
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button class="chip" data-timer-min="15">15p (1 câu)</button>
+            <button class="chip" data-timer-min="90">90p (Đề chuẩn)</button>
+            <button class="chip" data-timer-min="120">120p (Đề 9+)</button>
+            <button class="action-btn" id="timerStartBtn" style="padding:6px 12px;">▶ Bắt đầu</button>
+            <button class="action-btn secondary" id="timerResetBtn" style="padding:6px 12px;">↺ Đặt lại</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="setIntroContainer"></div>
+      <div class="question-list" id="questionList"></div>
+    </section>
+
+    <!-- TAB 2: FLASHCARDS -->
+    <section class="tab-panel" id="panel-flashcards">
+      <div class="toolbar-card">
+        <div class="toolbar-row" style="justify-content:space-between;">
+          <div class="chip-group" id="fcDeckGroup">
+            <button class="chip active" data-deck="caDao">📜 Ca dao – Tục ngữ (25 thẻ)</button>
+            <button class="chip" data-deck="traps">⚠️ Tử huyệt Thuật ngữ (14 thẻ)</button>
+            <button class="chip" data-deck="essays">🧠 Khung 35+ Câu tự luận</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="action-btn secondary" id="fcShuffleBtn">🔀 Trộn thẻ</button>
+            <span class="badge point-tag" id="fcCounter">1 / 25</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard-scene" id="flashcardScene">
+          <div class="flashcard-card" id="flashcardCard">
+            <div class="fc-face fc-front">
+              <div class="fc-label" id="fcFrontLabel">CA DAO / TỤC NGỮ</div>
+              <div class="fc-front-text" id="fcFrontText">Đang tải thẻ...</div>
+              <div class="fc-hint">✦ Bấm vào thẻ để lật xem đáp án &amp; bẫy thuật ngữ ✦</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div>
+                <div class="fc-label">ĐÁP ÁN CHUẨN GIÁO TRÌNH</div>
+                <div class="fc-back-main" id="fcBackMain"></div>
+              </div>
+              <div class="fc-back-trap" id="fcBackTrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="action-btn secondary" id="fcPrevBtn">← Thẻ trước</button>
+          <button class="action-btn" id="fcFlipBtn">✦ Lật thẻ</button>
+          <button class="action-btn secondary" id="fcNextBtn">Thẻ tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MATRICES & FOLK DICTIONARY -->
+    <section class="tab-panel" id="panel-matrices">
+      <div class="toolbar-card">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <span class="search-icon">🔎</span>
+            <input type="text" id="matrixSearch" placeholder="Lọc nhanh trong toàn bộ từ điển 20 câu ca dao &amp; các bảng tử huyệt thuật ngữ..." />
+          </div>
+        </div>
+      </div>
+      <div id="matricesContainer"></div>
+    </section>
+
+    <!-- TAB 4: UPLOAD NEW FILE & GITHUB SYNC -->
+    <section class="tab-panel" id="panel-upload">
+      <div class="studio-grid">
+        <!-- Cột 1: Tải tệp bài tập mới & Học ngay -->
+        <div class="studio-card">
+          <h3>📂 1. Tải thêm tệp bài tập để học &amp; làm luôn</h3>
+          <p class="studio-desc">
+            Kéo thả file <strong>.PDF, .TXT, .MD</strong> hoặc <strong>.JSON</strong> vào đây. Hệ thống sẽ tự tách câu hỏi (theo <em>Câu 1, Câu 2, Bài 1...</em>) để bạn lưu vào Kho Đề và làm bài ngay lập tức!
+          </p>
+
+          <div class="dropzone" id="fileDropzone">
+            <div style="font-size:2rem; margin-bottom:6px;">✨📄✨</div>
+            <strong>Bấm chọn tệp hoặc kéo thả vào đây</strong>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+              Hỗ trợ PDF (tự đọc chữ), TXT, Markdown (.md), JSON
+            </div>
+            <input type="file" id="fileInput" accept=".pdf,.txt,.md,.json" style="display:none;" />
+          </div>
+
+          <div id="parseStatus" class="status-banner"></div>
+
+          <div class="form-group">
+            <label for="newSetCode">Mã tập / Nhãn ngắn</label>
+            <input type="text" id="newSetCode" placeholder="Ví dụ: Tập 8 hoặc Đề Cô Giao" />
+          </div>
+
+          <div class="form-group">
+            <label for="newSetTitle">Tên bộ đề / bài tập mới</label>
+            <input type="text" id="newSetTitle" placeholder="Ví dụ: Đề ôn tập chương Trí nhớ &amp; Tư duy" />
+          </div>
+
+          <div class="form-group">
+            <label for="newSetTopic">Chủ đề phân loại</label>
+            <select id="newSetTopic">
+              <option value="custom">Bài tự tải lên</option>
+              <option value="ban-chat">1. Bản chất tâm lý</option>
+              <option value="cam-giac-tri-giac">2. Cảm giác &amp; Tri giác</option>
+              <option value="tinh-cam">3. Quy luật tình cảm</option>
+              <option value="y-chi">4. Ý chí</option>
+              <option value="nhan-cach">5. Nhân cách</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="newRawContent">Nội dung trích xuất / Nhập nhanh (tự tách theo dòng "Câu 1:", "Câu 2:"...)</label>
+            <textarea id="newRawContent" rows="8" placeholder="Tải file lên để tự điền hoặc dán đề + đáp án vào đây.&#10;Mẹo tách tự động:&#10;Câu 1: Đề bài câu 1...&#10;Đáp án: Nội dung đáp án câu 1...&#10;Bẫy: Lưu ý tránh mất điểm..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="action-btn" id="saveCustomSetBtn">💾 Lưu &amp; Mở Làm Bài Ngay</button>
+            <button class="action-btn secondary" id="clearUploadFormBtn">🧹 Xóa trắng</button>
+          </div>
+        </div>
+
+        <!-- Cột 2: Quản lý bài tự tải & Quăng lên GitHub -->
+        <div class="studio-card">
+          <h3>🚀 2. Quăng lên GitHub cập nhật tức thì</h3>
+          <p class="studio-desc">
+            Mọi bài tập mới bạn thêm sẽ nằm trong danh sách dưới đây. Bạn có thể <strong>đẩy thẳng lên GitHub bằng 1 nút bấm</strong> (cập nhật file <code>extra-data.json</code>) hoặc tải file <code>extra-data.json</code> về kéo thả vào repo.
+          </p>
+
+          <div id="customSetsList" style="margin-bottom:16px;"></div>
+
+          <hr style="border:none; border-top:1.5px dashed var(--border); margin:14px 0;" />
+
+          <h4 style="font-size:0.95rem; color:var(--primary-deep); margin-bottom:8px;">⚙️ Kết nối GitHub Repo (Lưu cục bộ trên máy bạn)</h4>
+
+          <div class="form-group">
+            <label for="ghOwner">GitHub Username</label>
+            <input type="text" id="ghOwner" placeholder="vd: nguyenngocminhanhhh21-afk" />
+          </div>
+
+          <div class="form-group">
+            <label for="ghRepo">Tên Repository</label>
+            <input type="text" id="ghRepo" placeholder="vd: on-thi-tam-ly-hoc" />
+          </div>
+
+          <div class="form-group">
+            <label for="ghBranch">Nhánh (Branch)</label>
+            <input type="text" id="ghBranch" value="main" placeholder="main" />
+          </div>
+
+          <div class="form-group">
+            <label for="ghToken">GitHub Personal Access Token (quyền repo / Contents: Read &amp; Write)</label>
+            <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx hoặc github_pat_xxxx" />
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="action-btn" id="pushGithubBtn">🚀 Đẩy cập nhật lên GitHub ngay</button>
+            <button class="action-btn teal" id="pullGithubBtn">🔄 Tải bản mới từ GitHub</button>
+            <button class="action-btn secondary" id="downloadExtraJsonBtn">📥 Tải extra-data.json</button>
+          </div>
+
+          <div id="ghStatus" class="status-banner"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
